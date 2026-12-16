@@ -158,11 +158,6 @@ section:last-child { margin-bottom: 0; }
 .contact .sep { color: var(--color-muted); margin: 0 0.4em; }
 
 /* ============================================================
-   ALSO KNOWN AS
-   ============================================================ */
-.aka { font-size: var(--fs-small); color: var(--color-muted); }
-
-/* ============================================================
    LINKS — black and underlined, color only on hover
    ============================================================ */
 a {
