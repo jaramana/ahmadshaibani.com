@@ -1,104 +1,1147 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmad Shaibani</title>
+<meta name="description" content="Planning, analysis, and operations for cities.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="canonical" href="https://ahmadshaibani.com/">
+<meta name="theme-color" content="#3d8fb5">
 
-  <!-- ============================================================
-       SEO + SOCIAL METADATA
-       ============================================================ -->
-  <title>Ahmad Shaibani</title>
-  <meta name="description" content="Urban planner. Policy strategist. Public administration.">
-  <link rel="icon" type="image/png" href="favicon.png">
+<!-- Link previews -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ahmad Shaibani">
+<meta property="og:description" content="Planning, analysis, and operations for cities.">
+<meta property="og:url" content="https://ahmadshaibani.com/">
+<meta property="og:image" content="https://ahmadshaibani.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ahmad Shaibani. Planning. Analysis. Operations. A pixel-art island city with a lighthouse on top and a train underneath">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ahmad Shaibani">
+<meta name="twitter:description" content="Planning, analysis, and operations for cities.">
+<meta name="twitter:image" content="https://ahmadshaibani.com/og-image.png">
+<meta name="twitter:image:alt" content="Ahmad Shaibani. Planning. Analysis. Operations. A pixel-art island city with a lighthouse on top and a train underneath">
 
-  <!-- Open Graph -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Ahmad Shaibani">
-  <meta property="og:description" content="Urban planner. Policy strategist. Public administration.">
-  <meta property="og:url" content="https://ahmadshaibani.com/">
-  <link rel="canonical" href="https://ahmadshaibani.com/">
-  <!-- Optional: add an og:image once you have a share image -->
-  <!-- <meta property="og:image" content="https://ahmadshaibani.com/og-image.jpg"> -->
+<!-- Links both names for search engines -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Ahmad Shaibani",
+  "alternateName": "Allen Shaibani",
+  "url": "https://ahmadshaibani.com/",
+  "sameAs": ["https://www.linkedin.com/in/ashaibani/", "https://github.com/jaramana"]
+}
+</script>
 
-  <!-- Twitter / X -->
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Ahmad Shaibani">
-  <meta name="twitter:description" content="Urban planner. Policy strategist. Public administration.">
+<link rel="preload" href="jersey-10.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: "Jersey 10"; src: url("jersey-10.woff2") format("woff2"); font-display: swap; }
 
-  <!-- ============================================================
-       FONTS — none loaded. Arial / Helvetica / system grotesque.
-       ============================================================ -->
+  /* Stand-in at a similar width, so buttons fit before the pixel font arrives. */
+  @font-face { font-family: "Jersey stand-in"; src: local("Verdana"), local("Roboto"), local("Arial"); size-adjust: 65%; }
 
-  <!-- Links both names for search engines -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Ahmad Shaibani",
-    "alternateName": "Allen Shaibani",
-    "url": "https://ahmadshaibani.com/",
-    "sameAs": ["https://www.linkedin.com/in/ashaibani/", "https://github.com/jaramana"]
+  :root { --face: #d5d0c4; --hi: #fffdf5; --lo: #7d776a; --bar: #1c6b50; --ink: #1a1a17; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  html { overflow-x: hidden; }
+  body { margin: 0; background: #3d8fb5; color: var(--ink); font: 14px/1.55 Verdana, Geneva, sans-serif; overflow: hidden; }
+  body.night { background: #143977; }
+  a { color: #0b4a8f; }
+
+  #city { position: fixed; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+  #city.smooth { image-rendering: auto; }
+  #city.building { cursor: crosshair; }
+  #city.over { cursor: pointer; }
+  #city:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+
+  .win { background: var(--face); border: 2px solid; border-color: var(--hi) var(--lo) var(--lo) var(--hi); box-shadow: 0 0 0 1px var(--ink); }
+  .win h1, .win h2 { margin: 3px; padding: 5px 9px 6px; background: var(--bar); color: #fff; font: 400 25px/1 "Jersey 10", "Jersey stand-in", sans-serif; }
+
+  .query { position: fixed; z-index: 1; left: 20px; top: 20px; width: 400px; max-height: calc(100% - 40px); overflow: auto; }
+  .who h1 { font-size: 36px; }
+  .body { padding: 10px 14px 14px; }
+  .who .body { padding-bottom: 0; }
+  .bio .body { padding-top: 0; }
+  .body p { margin: 0 0 12px; }
+  .id { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
+  .id img { width: 112px; height: 112px; image-rendering: pixelated; border: 2px solid; border-color: var(--lo) var(--hi) var(--hi) var(--lo); flex: none; }
+  .id p { margin: 0; font: 400 25px/1.1 "Jersey 10", "Jersey stand-in", sans-serif; }
+
+  .places { list-style: none; margin: 0 0 12px; padding: 3px; background: #fffef9; border: 2px solid; border-color: var(--lo) var(--hi) var(--hi) var(--lo); }
+  .body .lead { margin-bottom: 4px; }
+  .places li { padding: 5px 8px; font-size: 13px; }
+  .places.ready li { padding: 0; }
+  .places button { display: block; width: 100%; text-align: left; font: inherit; font-size: 13px; color: inherit; border: 0; background: none; padding: 5px 8px; cursor: pointer; }
+  .places button:hover { background: #e6efe4; }
+  .places button[aria-pressed="true"] { background: var(--bar); color: #fff; }
+
+  .tools { position: fixed; z-index: 2; right: 20px; bottom: 66px; width: 350px; }
+  .tools[hidden] { display: none; }
+  .corner { position: fixed; z-index: 1; right: 20px; bottom: 20px; display: flex; gap: 6px; }
+  .corner[hidden] { display: none; }
+  .corner .tool { padding: 7px 11px; box-shadow: 0 0 0 1px var(--ink); }
+  .bar { display: flex; align-items: center; margin: 3px; background: var(--bar); }
+  .win .bar h2 { flex: 1; margin: 0; white-space: nowrap; }
+  .tools .close { position: relative; display: grid; place-items: center; width: 30px; height: 26px; min-height: 0; margin: 5px; padding: 0; }
+  .tools .close:active { border-color: var(--lo) var(--hi) var(--hi) var(--lo); }
+  .tools .close::before { display: none; }
+
+  /* A larger invisible target, so the small button is easy to tap. */
+  .tools .close::after { content: ""; position: absolute; inset: -11px -9px; }
+  .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; padding: 2px 6px 6px; }
+  .row .tool { text-align: left; white-space: nowrap; padding: 10px 8px; }
+  .tool { font: 400 22px/1 "Jersey 10", "Jersey stand-in", sans-serif; color: var(--ink); background: var(--face); border: 2px solid; border-color: var(--hi) var(--lo) var(--lo) var(--hi); padding: 10px 11px; cursor: pointer; }
+  .tool::before { content: ""; display: inline-block; width: 10px; height: 10px; background: var(--c); margin-right: 7px; box-shadow: 0 0 0 1px var(--ink); }
+  .tool[aria-pressed="true"] { border-color: var(--lo) var(--hi) var(--hi) var(--lo); background: #f1ede2; }
+  .tool[aria-disabled="true"] { color: #6b675c; }
+  .tool[aria-disabled="true"]::before { opacity: .4; }
+  button:focus-visible, a:focus-visible { outline: 2px solid #0b4a8f; outline-offset: 1px; }
+  .bar .tool:focus-visible { outline-color: #fff; }
+  #status { margin: 0 6px 6px; padding: 2px 7px; font-size: 13px; min-height: 26px; border: 1px solid; border-color: var(--lo) var(--hi) var(--hi) var(--lo); }
+
+  #flag { position: fixed; left: 0; top: 0; background: #fffef9; border: 1px solid var(--ink); padding: 4px 9px; opacity: 0; transition: opacity .2s; font: 400 19px/1.1 "Jersey 10", "Jersey stand-in", sans-serif; pointer-events: none; white-space: nowrap; }
+  #flag::after { content: ""; position: absolute; left: var(--tip, 50%); top: 100%; width: 1px; height: 8px; background: var(--ink); }
+  #flag.on { opacity: 1; }
+
+  /* Phones, small tablets and short windows: name and bio, then the city, then roles. */
+  @media (max-width: 900px), (max-height: 500px) {
+    html, body { height: auto; }
+    body { overflow: visible; display: flex; flex-direction: column; min-height: 100vh; max-width: 100vw; font-size: 15px; padding: 10px 0 24px; }
+    .query { display: contents; }
+    .who, .bio { margin: 0 10px; background: var(--face); border: 2px solid; border-color: var(--hi) var(--lo) var(--lo) var(--hi); box-shadow: 0 0 0 1px var(--ink); }
+    .who { order: 1; } .stage { order: 2; } .bio { order: 3; }
+    .who .body { padding-bottom: 2px; } .bio .body { padding-top: 12px; }
+    .id img { width: 88px; height: 88px; }
+    .places li { font-size: 15px; padding: 10px; }
+    .places button { font-size: 15px; padding: 10px; }
+    .links a { display: inline-block; padding: 8px 0; }
+
+    .stage { position: relative; }
+    #city { position: static; display: block; height: auto; }
+    #flag { position: absolute; font-size: 17px; }
+    .corner { position: absolute; left: 10px; right: 10px; bottom: 10px; justify-content: space-between; pointer-events: none; }
+    .corner .tool { pointer-events: auto; }
+    .corner .tool { min-height: 40px; }
+
+    /* Tools sit in a bottom sheet so the city stays in view. */
+    .tools { left: 0; right: 0; bottom: 0; width: auto; padding-bottom: env(safe-area-inset-bottom); }
+    .row .tool { min-height: 44px; }
   }
-  </script>
 
-  <!-- Style Sheet-->
-  <link rel="stylesheet" href="styles.css">
+  @media (max-width: 350px) {
+    .row .tool { font-size: 20px; padding: 10px 6px; }
+  }
+
+  /* Sideways phones: tools dock beside the island. */
+  @media (max-height: 500px) and (min-width: 560px) {
+    .tools { left: auto; right: 6px; top: 6px; bottom: auto; width: 236px; }
+    .tools .row { grid-template-columns: 1fr 1fr; }
+    .corner { justify-content: flex-start; }
+  }
+</style>
+<noscript><style>.stage { display: none; }</style></noscript>
 </head>
-
 <body>
-  <main class="page">
-
-    <!-- ===== HEADER ===== -->
-<!--
-    <header class="masthead">
-      <h1 class="name">Ahmad Shaibani</h1>
-      <p class="positioning">Urban planner. Policy strategist. Public administration.</p>
-    </header> 
-  -->
-  
-
-    <!-- ===== BIO ===== -->
-    <section class="bio" aria-label="Biography">
-
-     <img class="portrait" src="portrait.jpg" alt="Ahmad Shaibani">
-
+<main class="win query">
+  <div class="who">
+    <h1>Ahmad Shaibani</h1>
+    <div class="body">
+      <div class="id">
+        <img src="portrait-48.png" width="48" height="48" alt="Pixel portrait of Ahmad Shaibani">
+        <p>Planning.<br>Analysis.<br>Operations.</p>
+      </div>
       <p><b>Ahmad Shaibani</b>'s experience spans planning, analysis, and operations, coordinating across large organizations, managing teams, and moving policy from development through implementation inside complex systems. His training includes urban planning, real estate finance, and spatial analysis.</p>
-
-      <p>He currently serves at NYC Emergency Management. His past roles include: NYC Taxi and Limousine Commission, Gehl Institute, AIA New York Center for Architecture, and Eparque Urban Strategies. Also known as Allen Shaibani.</p>
-
-    </section>
-
-    <!-- ===== SELECT WORK ===== -->
-     <!--
-    <section aria-label="Select work">
-      <h2 class="label">Select work</h2>
-      <ul class="work-list">
-        <li>
-          <span class="work-title">NYC Hazard Mitigation Plan</span> —
-          <span class="work-note">risk assessment and inter-agency coordination</span>
-        </li>
-        <li>
-          <span class="work-title">Hurricane Ida Damage Assessment</span> —
-          <span class="work-note">data analysis and recovery planning</span>
-        </li>
-        <li>
-          <span class="work-title">For-Hire Vehicle Accessibility Report</span> —
-          <span class="work-note">regulatory compliance and transportation equity</span>
-        </li>
+    </div>
+  </div>
+  <div class="bio">
+    <div class="body">
+      <p class="lead">He currently serves at:</p>
+      <ul class="places">
+        <li data-place="em">NYC Emergency Management</li>
       </ul>
-    </section>
-  -->
+      <p class="lead">His past roles include:</p>
+      <ul class="places">
+        <li data-place="tlc">NYC Taxi and Limousine Commission</li>
+        <li data-place="gehl">Gehl Institute</li>
+        <li data-place="aia">AIA New York Center for Architecture</li>
+        <li data-place="eparque">Eparque Urban Strategies</li>
+      </ul>
+      <p>Also known as Allen Shaibani.</p>
+      <div class="links"><a href="https://www.linkedin.com/in/ashaibani/" rel="me">LinkedIn</a> / <a href="https://github.com/jaramana" rel="me">GitHub</a></div>
+    </div>
+  </div>
+</main>
 
-    <!-- ===== LINKS ===== -->
-    <section class="contact" aria-label="Links">
-      <p>
-        <a href="https://www.linkedin.com/in/ashaibani/" rel="me">LinkedIn</a>
-        <span class="sep">/</span>
-        <a href="https://github.com/jaramana" rel="me">GitHub</a>
-      </p>
-    </section>
+<div class="stage">
+  <div class="corner" id="corner" hidden>
+    <button class="tool" id="pause" aria-pressed="false" style="--c:#c9725a">Pause</button>
+    <button class="tool" id="night" aria-pressed="false" style="--c:#14263f">Night</button>
+    <button class="tool" id="build" aria-expanded="false" aria-controls="tools" style="--c:#e8b92e">Build</button>
+  </div>
 
-  </main>
+  <section class="win tools" id="tools" aria-label="Building tools" hidden>
+    <div class="bar">
+      <h2>Build something</h2>
+      <button class="tool close" id="done" aria-label="Close building tools" title="Close">
+        <svg viewBox="0 0 8 7" width="16" height="14" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h2v1H0zM6 0h2v1H6zM1 1h2v1H1zM5 1h2v1H5zM2 2h4v1H2zM3 3h2v1H3zM2 4h4v1H2zM1 5h2v1H1zM5 5h2v1H5zM0 6h2v1H0zM6 6h2v1H6z"/></svg>
+      </button>
+    </div>
+    <div class="row">
+      <button class="tool" data-tool="home" style="--c:#4fae4a">Homes</button>
+      <button class="tool" data-tool="shop" style="--c:#3f7fd0">Offices</button>
+      <button class="tool" data-tool="work" style="--c:#e8b92e">Works</button>
+      <button class="tool" data-tool="park" style="--c:#1f7a3a">Park</button>
+      <button class="tool" data-tool="doze" style="--c:#a5673f">Bulldoze</button>
+      <button class="tool" id="undo" aria-disabled="true" style="--c:#f1ede2">Undo</button>
+    </div>
+    <p id="status" role="status"></p>
+  </section>
+
+  <canvas id="city" tabindex="-1" role="img" aria-label="Pixel-art city on an island, with a building for each role and a train running underneath"></canvas>
+  <div id="flag" aria-hidden="true"></div>
+</div>
+
+<script>
+  // World units are tiles: u runs down-right, v runs down-left.
+  const N = 14, HW = 16, HH = 8, FLOOR = 5, TICK = 60, DEPTH = 52;
+  const MAX = { home: 4, shop: 14, work: 3 };
+  const isRoad = (i, j) => i === 4 || i === 9 || j === 4 || j === 9;
+
+  // `block` is the corner of a 4 by 4 site. `label` is [u, v, height] for the name tag.
+  const EM = { key: 'em', block: [5, 5], label: [7, 6.9, 42] };
+  const TLC = { key: 'tlc', i: 11, j: 6, floors: 10, wall: '#f2c230', label: [11.5, 6.5, 62] };
+  const GEHL = { key: 'gehl', block: [5, 10], label: [7, 11.2, 44] };
+  const AIA = { key: 'aia', block: [10, 0], label: [11.7, 2, 56] };
+  const EPARQUE = { key: 'eparque', block: [0, 5], label: [2, 6.2, 46] };
+  const LANDMARKS = [EM, TLC, GEHL, AIA, EPARQUE];
+  for (const l of LANDMARKS) { l.item = document.querySelector(`[data-place="${l.key}"]`); l.name = l.item.textContent; }
+
+  const WALLS = {
+    home: ['#d98e6c', '#e9c9a0', '#c9725a', '#efe0c4'],
+    shop: ['#8fb4d6', '#a9b7c9', '#6f93c2', '#c8d3dd'],
+    work: ['#b9ad94', '#a8a39a', '#c7b27c'],
+  };
+  const ROOF = { home: '#4fae4a', shop: '#3f7fd0', work: '#e8b92e' };
+
+  const canvas = document.getElementById('city'), ctx = canvas.getContext('2d');
+  const flag = document.getElementById('flag'), status = document.getElementById('status');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const small = matchMedia('(max-width: 900px), (max-height: 500px)'), docked = matchMedia('(max-height: 500px) and (min-width: 560px)');
+  const clamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
+  const speck = (a, b, n) => ((a * 73 + 11) ^ (b * 151 + 5)) % n;
+
+  let S = 2, W = 0, H = 0, ox = 0, oy = 0, building = false, onScreen = true, night = false, tool = 'shop', hover = null, picked = null, ticks = 0, growth = 0;
+  let timer = 0, paused = false, keys = false, last = null;
+  const still = () => paused || motion.matches;
+  const glide = () => still() ? 'auto' : 'smooth';
+
+  // Seeded so the starting city is the same on every load.
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  const grid = Array.from({ length: N }, (_, i) => Array.from({ length: N }, (_, j) => {
+    if (isRoad(i, j)) return { type: 'road' };
+    const v = rnd(), tone = rnd() * 12 | 0, center = 1 - Math.hypot(i - 7, j - 7) / 9;
+    if (v < .2) return { type: 'empty', tone };
+    if (v < .36) return { type: 'park', tone };
+    const type = v < .62 ? 'home' : v < .9 ? 'shop' : 'work';
+    return { type, tone, floors: Math.min(MAX[type], 1 + (rnd() * MAX[type] * Math.max(.25, center) | 0)) };
+  }));
+  for (const l of LANDMARKS) {
+    l.glow = 0;
+    if (!l.block) { grid[l.i][l.j] = { type: 'tower', tone: 3, l, h: l.floors * FLOOR + 3 }; continue; }
+    for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++)
+      grid[l.block[0] + a][l.block[1] + b] = { type: 'site', l, h: l === EM && (b === 1 || b === 2) ? 24 : (l === GEHL || l === EPARQUE) && b < 2 ? 14 : 0 };
+  }
+  grid[13][6] = { type: 'steam', tone: 0 };
+  grid[0][0] = { type: 'torre', tone: 0 };
+
+  // Evenly spaced cars per lane, alternating yellow taxis and black cars.
+  const cars = [];
+  for (const along of [0, 1]) for (const lane of [4, 9]) for (const dir of [1, -1]) {
+    const start = rnd() * N, v = .018 + rnd() * .012;
+    for (let k = 0; k < 4; k++) cars.push({ along, lane, dir, v, p: (start + k * N / 4) % N, cab: cars.length % 2 === 0 });
+  }
+
+  /* ---------- Colour, light and focus ---------- */
+
+  const DAY = [1, 1, 1], NIGHT = [.34, .4, .66];
+  let dimmed = 1, strongest = 0;
+
+  function tint(hex, k = 1, by = night ? NIGHT : DAY) {
+    const n = parseInt(hex.slice(1).replace(/^(.)(.)(.)$/, '$1$1$2$2$3$3'), 16);
+    return 'rgb(' + [n >> 16, n >> 8 & 255, n & 255].map((c, i) => Math.min(255, c * k * dimmed * by[i] | 0)) + ')';
+  }
+
+  // Everything except the chosen landmark steps back a little.
+  const focus = l => { dimmed = 1 - .2 * (strongest - (l ? l.glow : 0)); };
+  const glass = (day, k = 1) => night ? '#ffdc7a' : tint(day, k);
+  const rect = (x, y, w, h, color) => { ctx.fillStyle = color; ctx.fillRect(Math.round(x), Math.round(y), w, h); };
+  const at = (u, v) => [ox + (u - v) * HW, oy + (u + v) * HH];
+
+  /* ---------- Shapes ---------- */
+
+  function diamond(x, y, color, inset = 0) {
+    ctx.fillStyle = color;
+    for (let r = inset; r < HH; r++) {
+      const half = (r - inset + 1) * 2;
+      ctx.fillRect(x - half, y + r, half * 2, 1);
+      ctx.fillRect(x - half, y + 2 * HH - 1 - r, half * 2, 1);
+    }
+  }
+
+  function box(x, y, h, wall, roof, tone, inset = 1) {
+    const w = HW - inset * 2, base = y + HH;
+    const left = tint(wall, .82), right = tint(wall, .62);
+    const lit = night ? '#ffdc7a' : tint('#2c3d52'), dim = night ? '#1b2740' : tint('#5d7590');
+    for (let c = 0; c < w; c += 2) {
+      const drop = (c / 2 | 0) + 1;
+      const ly = base + drop - h, ry = base + HH - inset - drop - h + 1;
+      ctx.fillStyle = left; ctx.fillRect(x - w + c, ly, 2, h);
+      ctx.fillStyle = right; ctx.fillRect(x + c, ry, 2, h);
+      if (c % 4 !== 2 || c > w - 3) continue;
+      for (let f = 0; f * FLOOR + 4 < h; f++) {
+        ctx.fillStyle = (f * 7 + c * 3 + tone) % 5 < 3 ? lit : dim;
+        ctx.fillRect(x - w + c, ly + 2 + f * FLOOR, 2, 2);
+        ctx.fillStyle = (f * 5 + c + tone * 3) % 5 < 2 ? lit : dim;
+        ctx.fillRect(x + c, ry + 2 + f * FLOOR, 2, 2);
+      }
+    }
+    diamond(x, y - h, tint(roof), inset);
+  }
+
+  // Box of any width, centred on (cx, cy). `detail` paints each wall column.
+  function slab(cx, cy, hw, h, wall, roof, detail) {
+    if (h < 1) return;
+    for (let c = 0; c < hw; c += 2) {
+      const lt = cy + c / 2 + 1 - h, rt = cy + hw / 2 - c / 2 - h;
+      rect(cx - hw + c, lt, 2, h, tint(wall, .95));
+      rect(cx + c, rt, 2, h, tint(wall, .74));
+      if (detail) { detail(c, cx - hw + c, lt, .95); detail(c, cx + c, rt, .74); }
+    }
+    ctx.fillStyle = tint(roof);
+    for (let r = 0; r < hw / 2; r++) {
+      const half = hw - r * 2;
+      ctx.fillRect(cx - half, cy - h - r, half * 2, 1);
+      ctx.fillRect(cx - half, cy - h + r, half * 2, 1);
+    }
+  }
+
+  function ellipse(cx, cy, rx, ry, color) {
+    ctx.fillStyle = color;
+    for (let r = -ry; r <= ry; r++) {
+      const half = Math.round(rx * Math.sqrt(1 - (r / (ry + .5)) ** 2));
+      ctx.fillRect(Math.round(cx) - half, Math.round(cy) + r, half * 2, 1);
+    }
+  }
+
+  function drum(cx, cy, r, h, wall, columns) {
+    if (h < 1) return;
+    for (let d = -r; d < r; d++) {
+      const e = Math.round(Math.sqrt(1 - ((d + .5) / r) ** 2) * r / 2), k = 1 - .36 * (d + r) / (2 * r);
+      const gap = columns && ((d + r) % 5 === 2 || (d + r) % 5 === 3);
+      rect(cx + d, cy + e - h, 1, h, tint(wall, k));
+      if (gap && h > 6) rect(cx + d, cy + e - h + 4, 1, h - 5, night ? '#ffdc7a' : tint('#3b5470', k));
+    }
+    ellipse(cx, cy - h, r, Math.round(r / 2), tint(wall, 1.05));
+  }
+
+  function dome(cx, cy, r, grow) {
+    const tall = Math.round(r * 1.1 * grow);
+    if (tall < 1) return;
+    for (let d = -r; d < r; d++) {
+      const s = Math.sqrt(1 - ((d + .5) / r) ** 2), top = Math.round(tall * s), e = Math.round(s * r / 2);
+      rect(cx + d, cy - top, 1, top + e, tint('#5fb59a', 1.08 - .42 * (d + r) / (2 * r)));
+    }
+  }
+
+  function tree(x, y) {
+    rect(x, y - 2, 1, 3, tint('#6b4a2c'));
+    rect(x - 2, y - 6, 5, 4, tint('#1f7a3a'));
+    rect(x - 1, y - 7, 3, 3, tint('#3a9b4c'));
+  }
+
+  function bigTree(x, y, tone) {
+    const [dark, mid, pale] = [['#1f7a3a', '#2f9447', '#5bb55a'], ['#3c7d2c', '#5a9c37', '#8cc152'], ['#b5532a', '#d9772f', '#f0a540']][tone];
+    ellipse(x, y, 5, 1, tint('#4f9444'));
+    rect(x - 1, y - 5, 2, 6, tint('#6b4a2c'));
+    ellipse(x, y - 9, 7, 5, tint(dark));
+    ellipse(x - 1, y - 11, 5, 4, tint(mid));
+    ellipse(x - 2, y - 13, 3, 2, tint(pale));
+  }
+
+  // Box on a rectangular footprint. `detail` paints each 2px wall column.
+  function prism(u0, v0, u1, v1, z, h, wall, roof, detail) {
+    const n = Math.round((u1 - u0) * 8), m = Math.round((v1 - v0) * 8);
+    const [lx, ly] = at(u0, v1).map(Math.round), fx = lx + 2 * n, fy = ly + n;
+    for (let c = 0; c < n; c++) {
+      const x = lx + 2 * c, top = ly + c + 1 - z - h;
+      rect(x, top, 2, h, tint(wall, .95));
+      if (detail) detail('L', c, x, top, .95);
+    }
+    for (let c = 0; c < m; c++) {
+      const x = fx + 2 * c, top = fy - c - z - h;
+      rect(x, top, 2, h, tint(wall, .72));
+      if (detail) detail('R', c, x, top, .72);
+    }
+    ctx.fillStyle = tint(roof);
+    for (let c = 0; c < n + m; c++) {
+      const top = ly - z - h - Math.min(c, m) + Math.max(0, c - m), low = ly - z - h + Math.min(c, n) - Math.max(0, c - n);
+      ctx.fillRect(lx + 2 * c, top, 2, low - top + 1);
+    }
+  }
+
+  // Paints a site's ground in eighth-tile cells.
+  function ground([bu, bv], color) {
+    const [x0, y0] = at(bu, bv);
+    for (let a = 0; a < 32; a++) for (let b = 0; b < 32; b++) {
+      ctx.fillStyle = tint(color((a + .5) / 8, (b + .5) / 8, a, b));
+      ctx.fillRect(x0 + (a - b) * 2 - 2, y0 + a + b + 1, 4, 1);
+    }
+  }
+
+  function rim(u0, v0, u1, v1, alpha) {
+    if (alpha < .02) return;
+    ctx.fillStyle = `rgba(255, 246, 205, ${alpha * .9})`;
+    for (let t = 0; t < (u1 - u0) * 8; t++) for (const v of [v0, v1]) { const [x, y] = at(u0 + t / 8, v); ctx.fillRect(x, Math.round(y), 2, 1); }
+    for (let t = 0; t < (v1 - v0) * 8; t++) for (const u of [u0, u1]) { const [x, y] = at(u, v0 + t / 8); ctx.fillRect(x - 2, Math.round(y), 2, 1); }
+  }
+
+  function car(c) {
+    const across = c.lane + .5 + c.dir * .2 * (c.along ? 1 : -1);
+    const u = c.along ? c.p : across, v = c.along ? across : c.p, s = c.along ? 1 : -1;
+    const [x, y] = at(u, v).map(Math.round), color = c.cab ? '#f7c426' : '#1b1b21', shine = night ? 1 + TLC.glow * .9 : 1;
+
+    // A pale outline in the shape of the car, shown with the taxi landmark.
+    if (TLC.glow > .02) {
+      const edge = `rgba(255, 246, 205, ${TLC.glow * .7})`;
+      for (let k = -2; k <= 2; k++) {
+        const far = y + k * s, high = Math.abs(k) < 2 ? 6 : 3;
+        rect(x + 2 * k - 2, far - high, 4, high + 2, edge);
+        rect(x + 2 * k - 2 - 2 * s, far + 1 - high, 4, high + 2, edge);
+      }
+    }
+
+    // Layers run from the far side of the car to the near side.
+    for (const q of [0, 1]) for (let k = -2; k <= 2; k++) {
+      const cx = x + 2 * k - 1 - 2 * s * q, cy = y + k * s + q;
+      rect(cx, cy - 2, 2, 3, tint(color, (q ? .84 : 1) * shine));
+      if (q && Math.abs(k) === 2) rect(cx, cy, 2, 1, tint('#0c0c10'));
+      if (Math.abs(k) < 2) { rect(cx, cy - 4, 2, 2, tint(c.cab ? '#2b3642' : '#93b4cc')); rect(cx, cy - 5, 2, 1, tint(c.cab ? color : '#3d3d47')); }
+    }
+    if (c.cab) rect(x - 2, y - 6, 2, 1, tint('#ffffff'));
+    if (night) rect(x + 5 * c.dir - 1, y + 3 * c.dir * s - 1, 2, 1, '#fff3b0');
+  }
+
+  function person(x, y, n) {
+    const step = (ticks >> 2) + n & 1;
+    rect(x - 1, y - 1, 1, 2 - step, tint('#2b2b36')); rect(x, y - 1, 1, 1 + step, tint('#2b2b36'));
+    rect(x - 1, y - 4, 2, 3, tint(['#c9564c', '#e0b040', '#4f7fbd', '#f0eee6', '#7b5a94', '#2f6f5c'][n % 6]));
+    rect(x - 1, y - 6, 2, 2, tint(['#8a5a3b', '#c98f65', '#f0c8a0', '#5f3b26'][n % 4]));
+  }
+
+  function umbrella(x, y, color) {
+    rect(x - 4, y - 1, 2, 2, tint('#8a5a3b')); rect(x + 3, y - 1, 2, 2, tint('#8a5a3b'));
+    rect(x, y - 8, 1, 9, tint('#f4f4f0'));
+    ellipse(x, y - 8, 5, 1, tint(color)); rect(x - 2, y - 10, 4, 1, tint('#f4f0e2'));
+  }
+
+  function subwayEntrance(x, y) {
+    for (let c = 0; c < 7; c++) { rect(x - 7 + c * 2, y - 3 + c, 2, 4, tint('#1c1f22')); rect(x - 7 + c * 2, y - 5 + c, 2, 1, tint('#2f6b4f')); rect(x - 7 + c * 2, y + 1 + c, 2, 1, tint('#2f6b4f')); }
+    for (const [dx, dy] of [[-7, 0], [6, 6]]) { rect(x + dx, y + dy - 11, 1, 12, tint('#2f6b4f')); rect(x + dx - 1, y + dy - 13, 3, 3, night ? '#9dffb8' : tint('#3fa35f')); }
+  }
+
+  const byDepth = items => items.sort((p, q) => p[0] + p[1] - q[0] - q[1]).forEach(([u, v, paint]) => paint(...at(u, v).map(Math.round)));
+
+  /* ---------- Landmarks ---------- */
+
+  // After 165 Cadman Plaza East: a limestone box, a glass recess behind tall columns, and a dark metal bay.
+  function drawEM() {
+    const stone = '#ddd6c6', H = 27;
+    byDepth([[5.4, 5.5, (x, y) => bigTree(x, y, 0)], [6.5, 5.4, (x, y) => bigTree(x, y, 1)], [7.6, 5.5, (x, y) => bigTree(x, y, 0)], [8.6, 5.5, (x, y) => bigTree(x, y, 1)]]);
+
+    prism(5.375, 6, 8.625, 7.75, 0, H, stone, '#cfcabd', (face, c, x, top, k) => {
+      if (c % 5 === 0) rect(x, top, 1, H, tint('#cbc3b1', k));
+      rect(x, top, 2, 1, tint('#efeadd', k + .04));
+      if (face === 'R') {
+        if (c > 3 && c < 7) { rect(x, top + 3, 2, H - 3, tint('#6f767d', k)); for (let f = 0; f < 3; f++) rect(x, top + 6 + f * 7, 2, 2, glass('#a9c4cc', k)); }
+        return;
+      }
+      if (c >= 6 && c <= 14) {
+        rect(x, top + 4, 2, H - 4, glass(c % 2 ? '#6d929e' : '#7ba0ab', k));
+        for (const f of [5, 8, 15]) rect(x, top + f, 2, 1, tint('#48616b', k));
+        rect(x, top + 11, 2, 1, tint('#f4f4ee')); rect(x, top + 13, 2, 1, tint('#8b9197', k));
+        rect(x, top + 18, 2, 1, tint('#f4f4ee')); rect(x, top + 20, 2, 1, tint('#8b9197', k));
+        rect(x, top + 22, 2, 5, tint(c % 2 ? '#39474d' : '#2b363b', k));
+        if (c === 8 || c === 11 || c === 14) rect(x, top + 4, 2, H - 4, tint('#a9b0b5', k));
+      } else if (c >= 15 && c <= 22) {
+        rect(x, top + 4, 2, H - 8, tint('#6a7178', k));
+        if (c % 3 === 0) rect(x, top + 4, 1, H - 8, tint('#5f666c', k));
+        if (c > 15 && c < 20) { rect(x, top + 6, 2, 1, glass('#c3d8de', k)); rect(x, top + 14, 2, 4, glass('#54707b', k)); }
+        if (c > 18) { rect(x, top + 10, 2, 1, glass('#c3d8de', k)); rect(x, top + 19, 2, 1, glass('#c3d8de', k)); }
+      }
+    });
+    prism(7.25, 6.25, 8.25, 6.875, H, 5, '#b9b6ac', '#c9c5b8');
+
+    const pole = (x, y, stripes) => {
+      rect(x, y - 35, 1, 36, tint('#eceff1'));
+      for (let k = 0; k < 8; k++) {
+        const wave = Math.round(Math.sin(k * .7 - ticks * .12) * k / 9);
+        stripes(k, x + 1 + k, y - 35 + wave);
+      }
+    };
+    byDepth([
+      [5.5, 8.1, (x, y) => pole(x, y, (k, px, py) => rect(px, py, 1, 6, tint(k < 3 ? '#1f4fa3' : k < 5 ? '#f7f7f2' : '#f08327')))],
+      [6.05, 7.95, (x, y) => pole(x, y, (k, px, py) => {
+        for (let r = 0; r < 6; r++) rect(px, py + r, 1, 1, tint(k < 4 && r < 3 ? '#2b3f7a' : r % 2 ? '#f7f7f2' : '#b8323e'));
+      })],
+      [5.2, 8.5, (x, y) => bigTree(x, y, 0)], [8.75, 8.1, (x, y) => bigTree(x, y, 1)], [8.4, 8.75, (x, y) => tree(x, y)], [7.7, 8.75, (x, y) => tree(x, y)],
+      [7.05, 8.6, (x, y) => { rect(x, y - 9, 1, 10, tint('#2b2f33')); rect(x - 1, y - 11, 3, 2, night ? '#fff0b8' : tint('#e9d9a0')); }],
+      [6.7, 8.3, (x, y) => person(x, y, 2)], [6.5, 8.75, (x, y) => person(x, y, 5)],
+    ]);
+  }
+
+  const emGround = (u, v, a) => v < 2.75 ? '#cfc9ba' : u > 1.35 && u < 2.05 ? '#d8d0bf' : v > 2.85 && v < 3 && u > 2.05 ? '#b9bdb4' : '#86bf68';
+
+  // Reads left to right: derelict shed, scaffolded shell, finished market hall and plaza.
+  function drawGehl() {
+    const [U, V] = GEHL.block, p = (u0, v0, u1, v1, ...rest) => prism(U + u0, V + v0, U + u1, V + v1, ...rest);
+    const [sx, sy] = at(U + 2.5, V + .3).map(Math.round);
+    drum(sx, sy, 3, 36, '#a85c45', false);
+    for (const z of [30, 25]) ellipse(sx, sy - z, 3, 1, tint('#f1e6d2'));
+
+    p(.25, .5, 1.25, 1.625, 0, 13, '#7c6459', '#6f6a66', (face, c, x, top, k) => {
+      if (c % 3 === 1) { rect(x, top + 3, 2, 3, tint('#4a4340', k)); rect(x, top + 8, 2, 3, tint('#8f7f66', k)); }
+      if (face === 'L' && c > 3 && c < 7) rect(x, top + 10, 2, 1, tint('#6f9aa0', k));
+    });
+    p(1.375, .5, 2.5, 1.625, 0, 17, '#a9624b', '#8d867c', (face, c, x, top, k) => {
+      if (c % 3 === 1) { rect(x, top + 3, 2, 4, glass('#a7c6c9', k)); rect(x, top + 10, 2, 4, tint('#4a4340', k)); }
+      if (face === 'L') {
+        rect(x, top + 1, 2, 1, tint('#d6c18a')); rect(x, top + 8, 2, 1, tint('#d6c18a'));
+        if (c % 4 === 0) rect(x, top - 2, 1, 19, tint('#c2ac74'));
+      }
+    });
+    p(2.625, .5, 3.875, 1.625, 0, 17, '#bb6a4e', '#79b062', (face, c, x, top, k) => {
+      rect(x, top, 2, 1, tint('#f1e6d2', k + .05));
+      if (c % 3) { rect(x, top + 3, 2, 4, glass('#b5d6d8', k)); rect(x, top + 10, 2, 7, glass('#8fb9bd', k)); }
+      if (face === 'L') rect(x, top + 9, 2, 2, tint(c % 2 ? '#f4efe0' : '#4d9a86'));
+    });
+    for (let k = 0; k < 3; k++) p(2.75 + k * .375, .75, 2.875 + k * .375, 1.375, 17, 3, '#b5d6d8', '#dfeff0');
+
+    const items = [
+      [.45, 2.6, (x, y) => tree(x, y)],
+      [.8, 2.1, (x, y) => { rect(x - 3, y - 2, 6, 3, tint('#6a6763')); rect(x - 1, y - 4, 4, 2, tint('#7a7671')); }],
+      [1.5, 3.05, (x, y) => bigTree(x, y, 1)], [2.4, 3.15, (x, y) => bigTree(x, y, 0)], [3.35, 3.15, (x, y) => bigTree(x, y, 1)], [3.8, 2.5, (x, y) => bigTree(x, y, 0)],
+      [1.9, 2.1, (x, y) => umbrella(x, y, '#d9705c')], [2.85, 2.05, (x, y) => umbrella(x, y, '#e0b040')], [3.3, 2.4, (x, y) => umbrella(x, y, '#4d9a86')],
+      [3.6, 3.7, (x, y) => subwayEntrance(x, y)],
+    ];
+    for (let v = 1.8; v < 3.3; v += .25) items.push([1.2, v, (x, y) => { rect(x, y - 4, 1, 5, tint('#8c9196')); rect(x - 2, y - 3, 3, 1, tint('#a7acb0')); }]);
+    for (let n = 0; n < 12; n++) {
+      const t = ticks * .004 * (n % 2 ? 1 : -1) + n * 1.9, stroll = n % 3 === 0;
+      items.push([2.5 + Math.cos(t) * (stroll ? 1.1 : .9), stroll ? 3.65 : 2.5 + Math.sin(t) * .45, (x, y) => person(x, y, n)]);
+    }
+    byDepth(items.map(([u, v, f]) => [u + U, v + V, f]));
+  }
+
+  const PAINT = [[1.85, 2.45, .5, '#e8c069'], [2.85, 2.65, .55, '#7fb5bb'], [3.45, 1.95, .36, '#dc9180']];
+  function gehlGround(u, v, a, b) {
+    if (u < 1.2) return speck(a, b, 11) === 0 ? '#8aa163' : speck(a, b, 7) === 1 ? '#77746f' : '#8a8782';
+    if (v > 3.4) return a & 1 ? '#c49c69' : '#b88f5d';
+    for (const [pu, pv, r, color] of PAINT) { const d = Math.hypot(u - pu, v - pv); if (d < r && (d < r * .55 || d > r * .75)) return color; }
+    return '#d9d1be';
+  }
+
+  // A Roman civic hall with a contemporary glass wing.
+  function drawCivic() {
+    const [cx, cy] = at(12, 2), stone = '#e6dcc6', pale = '#f7f0df', shade = '#a39473';
+    for (const [dx, dy] of [[0, -28], [-28, -14], [28, -14], [-14, -21], [14, -21]]) tree(cx + dx, cy + dy);
+    slab(cx, cy, 48, 2, '#d8ccb0', '#e3d8bd');
+    slab(cx, cy - 2, 45, 2, '#d8ccb0', '#e3d8bd');
+
+    // Stone hall: a colonnade on the left face, arched windows on the right.
+    const tall = 23;
+    prism(10.7, .8, 12.7, 3.25, 4, tall, stone, '#cfc09c', (side, c, x, top, k) => {
+      rect(x, top, 2, 2, tint(pale, k + .05));
+      rect(x, top + 2, 2, 1, tint(shade, k + .1));
+      if (side === 'L') {
+        if (c > 0 && c < 15) rect(x + (c % 2 ? 1 : 0), top + 7, 1, tall - 9, glass('#55687a', k));
+        rect(x, top + 6, 2, 1, tint(shade, k + .1));
+      } else if (c % 4 === 1 || c % 4 === 2) rect(x, top + 8, 2, tall - 12, glass('#55687a', k + .1));
+      else if (c % 4 === 3) rect(x, top + 5, 2, 1, tint(shade, k + .1));
+    });
+
+    // Gabled porch roof over the colonnade, drawn from back to front
+    const [px, py] = at(10.7, 3.25).map(Math.round);
+    for (let e = 5; e >= 0; e--) for (let c = 2; c < 14; c++) {
+      const rise = Math.round((6 - Math.abs(c - 7.5)) * 1.3), x = px + 2 * (c + e), y = py + c + 1 - 4 - tall - e;
+      rect(x, y - rise, 2, rise + 1, tint(e ? (c < 8 ? '#d9cba8' : '#b09d74') : '#d3c4a0'));
+      if (!e) { rect(x, y - rise, 2, 2, tint('#fffaf0')); rect(x, y, 2, 1, tint(pale)); }
+    }
+
+    // Stepped rings, a low dome and a glass oculus
+    const [hx, hy] = at(11.7, 2).map(Math.round), up = hy - 4 - tall;
+    drum(hx, up, 17, 2, pale, false);
+    drum(hx, up - 2, 16, 8, stone, true);
+    drum(hx, up - 10, 17, 1, pale, false);
+    drum(hx, up - 11, 15, 2, stone, false);
+    drum(hx, up - 13, 13, 1, stone, false);
+    dome(hx, up - 14, 12, .72);
+    drum(hx, up - 22, 4, 2, pale, false);
+    ellipse(hx, up - 25, 3, 1, night ? '#fff0b8' : tint('#c9ecf4'));
+
+    // Glass wing: white fins, a thin roof edge and planting on top.
+    prism(12.7, 1.25, 13.3, 3.45, 4, 11, '#9accd8', '#f4f5f2', (side, c, x, top, k) => {
+      rect(x, top, 2, 11, night ? '#f5cf78' : tint('#a9dbe5', k + .08));
+      rect(x, top + 5, 2, 1, tint('#e9eeee', k));
+      if (c % 2 === 0) rect(x, top, 1, 11, tint('#fbfbf8', k + .05));
+      if (side === 'L' && c === 0) rect(x, top, 2, 11, tint('#4c5a63'));
+      if (side === 'R' && (c === 3 || c === 4)) rect(x, top + 6, 2, 5, tint('#e2683c', k + .1));
+    });
+    prism(12.66, 1.18, 13.4, 3.55, 15, 1, '#ffffff', '#f4f5f2');
+    prism(12.8, 1.35, 13.25, 3.35, 16, 1, '#7fae5c', '#97c46c');
+
+    for (const [dx, dy] of [[-56, 1], [-42, 8], [0, 28], [28, 15], [42, 8], [56, 1]]) tree(cx + dx, cy + dy);
+  }
+
+  // Building heights, roof gardens and trees all follow `growth`, from 0 to 1.
+  function drawEparque() {
+    const [U, V] = EPARQUE.block, g = growth * growth * (3 - 2 * growth);
+    const block = (u0, v0, u1, v1, low, high, wall) => {
+      const h = Math.round(low + (high - low) * g);
+      prism(U + u0, V + v0, U + u1, V + v1, 0, h, wall, g > .5 ? '#79b062' : '#b4ad9e', (face, c, x, top, k) => {
+        for (let z = 7; z <= h - 2; z += 5) if (c % 3) rect(x, top + h - z, 2, 2, glass(c % 3 === 1 ? '#4c6a78' : '#6d8b97', k));
+        rect(x, top, 2, 1, tint('#f1e9d8', k + .05));
+        if (face === 'L') rect(x, top + h - 3, 2, 3, c % 4 === 1 ? tint('#4a4a4a', k) : glass('#9cc0c4', k));
+      });
+      const [x, y] = at(U + (u0 + u1) / 2, V + (v0 + v1) / 2);
+      for (const [dx, dy, from] of [[-7, 0, .45], [1, -2, .6], [6, 2, .75]]) if (g > from) tree(Math.round(x + dx), Math.round(y + dy - h));
+    };
+    block(.25, .375, 1.25, 1.5, 12, 22, '#dccfb2');
+    block(1.5, .375, 2.5, 1.5, 17, 32, '#4fa898');
+    block(2.75, .375, 3.75, 1.5, 9, 19, '#cf8a66');
+
+    const sprout = (x, y, tone) => {
+      const k = .35 + .65 * g, [dark, mid] = [['#1f7a3a', '#3a9b4c'], ['#3c7d2c', '#6aa83f']][tone], up = Math.round(9 * k);
+      rect(x, y - up, 1, up + 1, tint('#6b4a2c'));
+      ellipse(x, y - up, Math.round(6 * k), Math.round(4 * k), tint(dark));
+      ellipse(x - 1, y - up - 1, Math.round(4 * k), Math.round(3 * k), tint(mid));
+    };
+    const items = [[.4, 2, 0], [1.2, 2, 1], [.4, 2.9, 1], [.5, 3.7, 0], [1.4, 3.7, 1], [2.4, 3.7, 0], [3.4, 3.7, 1], [3.75, 2.8, 0]]
+      .map(([u, v, tone]) => [U + u, V + v, (x, y) => sprout(x, y, tone)]);
+    for (let n = 0; n < 5; n++) {
+      const t = ticks * .004 * (n % 2 ? 1 : -1) + n * 1.4;
+      if (n < 2 + g * 3) items.push([U + 2 + Math.sin(t) * 1.5, V + 1.85, (x, y) => person(x, y, n + 1)]);
+    }
+    byDepth(items);
+  }
+
+  // Garden beds fill in as the block grows.
+  function eparqueGround(u, v, a, b) {
+    if (v < 1.65) return '#cfc6b2';
+    if (v < 2.05) return '#ddd3bd';
+    const bed = u > .9 && u < 3.5 && v > 2.25 && v < 3.4 && a % 5 && b % 5;
+    if (bed) return speck(a, b, 10) < 2 + growth * 7 ? ['#5f9c46', '#79b552', '#d98a4e', '#5f9c46'][(a / 5 | 0) % 4] : '#8a6a48';
+    return u > .8 && u < 3.6 && v > 2.1 && v < 3.5 ? '#d3c5a4' : speck(a, b, 10) < 4 + growth * 8 ? '#86bf68' : '#a9ad74';
+  }
+
+  const SITES = [
+    { l: EM, draw: drawEM, ground: emGround },
+    { l: GEHL, draw: drawGehl, ground: gehlGround },
+    { l: AIA, draw: drawCivic, ground: (u, v, a, b) => Math.max(Math.abs(u - 2), Math.abs(v - 2)) > 1.6 ? '#86bf68' : (a >> 2) + (b >> 2) & 1 ? '#ddd1b6' : '#d4c8aa' },
+    { l: EPARQUE, draw: drawEparque, ground: eparqueGround },
+  ];
+
+  /* ---------- Underground ---------- */
+
+  // The cut edge runs along both front faces: q counts 2px columns from the left corner to the right.
+  const FACE = N * 8, CAR = 22, TRAIN = CAR * 3, STATION = 56;
+  const STOPS = [STATION + TRAIN / 2];
+  const train = { head: motion.matches ? STOPS[0] : 0, next: 0, wait: 0 };
+
+  function moveTrain() {
+    if (train.wait > 0) { train.wait--; return; }
+    const stop = STOPS[train.next], left = stop === undefined ? Infinity : stop - train.head;
+    const started = train.head - (train.next ? STOPS[train.next - 1] : -99);
+    train.head += Math.min(1.7, .12 + left * .05, .12 + started * .05);
+    if (left < .3) { train.next++; train.wait = 45; }
+    if (train.head > 2 * FACE + TRAIN) Object.assign(train, { head: 0, next: 0, wait: 70 });
+  }
+
+  // The tube dives after the corner, which leaves room for the utilities above it.
+  function tubeTop(q) {
+    const t = clamp((q - FACE - 2) / 46);
+    return 10 + Math.round(17 * t * t * (3 - 2 * t));
+  }
+
+  function pipe(x, y, size, flanged, color, k) {
+    rect(x, y, 2, size, tint(color, k));
+    rect(x, y, 2, 1, tint(color, k * 1.35));
+    rect(x, y + size - 1, 2, 1, tint(color, k * .68));
+    if (flanged) { rect(x, y - 1, 2, size + 2, tint(color, k * .85)); rect(x, y - 1, 2, 1, tint(color, k * 1.4)); }
+  }
+
+  // `c` counts columns from the front corner along the right face.
+  function drawUtilities(x, y, c, k) {
+    rect(x, y + 5, 2, 1, tint('#c9553f', k)); rect(x, y + 7, 2, 1, tint('#e0b040', k));
+    if (c >= 44) pipe(x, y + 11, 4, c % 12 === 8, '#4f86a8', k);
+    if (c >= 60) pipe(x, y + 18, 3, c % 10 === 4, '#c27a4c', k);
+    if (c >= 72) pipe(x, y + 23, 4, c % 14 === 2, '#76876f', k);
+
+    // Water riser to a hydrant, and steam riser to the stack
+    if (c === 50 || c === 51) { rect(x, y + 1, 2, 11, tint(c === 50 ? '#6b9fbe' : '#3f6f8d', k)); rect(x, y - 4, 2, 5, tint('#c0392f', k)); }
+    if (c === 60 || c === 61) rect(x, y, 2, 20, tint(c === 60 ? '#d99163' : '#a5653c', k));
+
+    // Valve wheel on the water main
+    if (c === 67 || c === 69) rect(x, y + 8, 2, 1, tint('#d0453a', k));
+    if (c === 68) { rect(x, y + 7, 2, 1, tint('#e2665a', k)); rect(x, y + 8, 2, 3, tint('#8f9599', k)); }
+
+    // Shafts under the two streets: an exit from the tube, and a manhole to the sewer
+    for (const [from, deep] of [[34, tubeTop(FACE + c)], [75, 24]]) if (c >= from && c < from + 5) {
+      const wall = c === from || c === from + 4;
+      rect(x, y + 1, 2, deep - 1, tint(wall ? '#a9a396' : '#2d2f36', k));
+      rect(x, y, 2, 1, tint('#3b3d42', k));
+      if (c === from + 2) for (let d = 3; d < deep - 1; d += 3) rect(x, y + d, 2, 1, tint('#c9ccd0', k));
+    }
+
+    // Electrical vault
+    if (c >= 90 && c < 100) {
+      rect(x, y + 3, 2, 14, tint('#b5b0a4', k));
+      if (c > 90 && c < 99) rect(x, y + 5, 2, 10, tint('#34363f', k));
+      if (c > 91 && c < 98 && c !== 94) { rect(x, y + 7, 2, 7, tint('#7d8a84', k)); rect(x, y + 8, 2, 1, ticks % 40 < 20 === c < 94 ? '#9dffb8' : '#ffd98a'); }
+    }
+  }
+
+  function drawUnderground() {
+    const [lx, ly] = at(0, N), head = Math.round(train.head);
+    for (let q = 0; q < 2 * FACE; q++) {
+      const right = q >= FACE, k = right ? .76 : .95, x = lx + 2 * q, y = ly + (right ? 2 * FACE - q : q + 1);
+      const along = right ? 2 * FACE - 1 - q : q, street = (along >> 3) === 4 || (along >> 3) === 9;
+      const rock = 31 + Math.round(Math.sin(q * .11) * 2 + Math.sin(q * .043) * 2);
+      rect(x, y, 2, 3, tint(street ? '#77797d' : '#8aae5c', k));
+      rect(x, y + 3, 2, rock - 3, tint('#b18a5c', k));
+      rect(x, y + rock, 2, DEPTH - rock, tint('#8d6c4a', k));
+      if (speck(q, 3, 7) === 0) rect(x, y + 5 + q * 7 % 24, 2, 1, tint('#9c784d', k));
+      if (speck(q, 5, 6) === 0) rect(x, y + 34 + q * 5 % 15, 2, 2, tint('#a58561', k));
+      rect(x, y + DEPTH - 1, 2, 1, tint('#6f5439', k));
+      if (right) drawUtilities(x, y, q - FACE, k);
+
+      // Cast-iron tube, cut open. Its lighting ignores night, so the train glows after dark.
+      const lit = (hex, m = 1) => tint(hex, m * (right ? .86 : 1), DAY);
+      const top = y + tubeTop(q), ring = q % 7 === 0, station = Math.abs(q - STATION) < 31;
+      const shell = ring ? ['#a3adb3', '#f2f5f6', '#b9c2c7', '#7d878d', '#666f75', '#4a5157'] : ['#7f8990', '#d3dadd', '#98a2a8', '#6d767c', '#555d63', '#3c4248'];
+      [0, 1, 2, 15, 16, 17].forEach((dy, n) => rect(x, top + dy, 2, 1, tint(shell[n], k)));
+      if (ring) { rect(x, top - 1, 2, 1, tint('#8f999f', k)); rect(x, top + 18, 2, 1, tint('#3c4248', k)); }
+      if (station) {
+        rect(x, top + 3, 2, 12, lit('#d9d4c4')); rect(x, top + 3, 2, 1, lit('#a9a496')); rect(x, top + 13, 2, 2, lit('#b5b0a2'));
+        if (q % 10 === 0) rect(x, top + 3, 2, 12, lit('#4c7a63'));
+      } else {
+        ['#23252c', '#2e313a', '#3d414c', '#4a4f5b', '#555b68', '#5b6170', '#5b6170', '#545a67', '#494e5a', '#3c404b', '#2e313a', '#23252c']
+          .forEach((hex, n) => rect(x, top + 3 + n, 2, 1, lit(hex, ring ? 1.35 : 1)));
+        if (q % 14 === 4) rect(x, top + 4, 2, 1, lit('#ffd98a'));
+      }
+
+      const t = head - q;
+      if (t >= 0 && t < TRAIN) drawTrain(x, top + 5, t, lit);
+
+      // Reflection along the glass
+      rect(x, top + 4, 2, 1, 'rgba(255, 255, 255, .38)');
+      if (q % 14 > 3) rect(x, top + 6, 2, 1, 'rgba(255, 255, 255, .13)');
+    }
+  }
+
+  function drawTrain(x, body, t, lit) {
+    const c = t % CAR;
+    if (c === CAR - 1) { rect(x, body + 6, 2, 2, lit('#1d1d22')); return; }
+    rect(x, body, 2, 9, lit('#c6cbd1'));
+    rect(x, body, 2, 1, lit('#e4e8eb'));
+    const door = [4, 5, 10, 11, 16, 17].includes(c);
+    rect(x, body + 2, 2, door ? 6 : 3, door ? lit('#8f979f') : lit('#ffe8ad'));
+    if (door) rect(x, body + 2, 2, 3, lit('#f3d991'));
+    rect(x, body + 6, 2, 1, lit('#2f5fa8'));
+    if ([1, 3, 18, 20].includes(c)) rect(x, body + 9, 2, 1, lit('#1d1d22'));
+    if (t === 0) { rect(x, body + 1, 2, 4, lit('#2c3a4a')); rect(x, body + 6, 2, 1, '#fff6cf'); }
+  }
+
+  // The Tower of Hercules, the Roman lighthouse in A Coruña.
+  const LAMP = 42;
+  function torre(x, y) {
+    const stone = '#d3b078';
+    ellipse(x, y, 14, 6, tint('#8bbb5c'));
+    ellipse(x, y - 1, 11, 5, tint('#c9b183', .72));
+    ellipse(x, y - 3, 11, 5, tint('#d8c59a'));
+    slab(x, y - 2, 8, 25, stone, stone, (c, px, top, k) => {
+
+      // Slanted bands climb both faces, with paired windows between them.
+      const climb = px < x ? c / 2 : 4 + c / 2;
+      for (let b = 0; b < 3; b++) {
+        if (b < 2) rect(px, top + 10 + b * 8 - climb, 2, 1, tint('#a8854f', k));
+        if (c === 2 || c === 4) rect(px + (c === 4 ? 1 : 0), top + 3 + b * 8, 1, 2, night ? '#ffdc7a' : tint('#5a4428', k));
+      }
+    });
+    slab(x, y - 27, 10, 2, '#b8935c', '#c9a56b');
+    drum(x, y - 29, 6, 2, stone, false);
+    drum(x, y - 31, 5, 4, stone, false);
+    drum(x, y - 35, 6, 1, '#b8935c', false);
+    drum(x, y - 36, 3, 3, stone, false);
+    rect(x - 4, y - 40, 8, 1, tint('#8d6f42'));
+    rect(x - 2, y - 43, 4, 3, night ? '#fff3c0' : tint('#bfe0ea'));
+    rect(x - 2, y - 44, 4, 1, tint('#e9edf0'));
+    rect(x - 1, y - 45, 2, 1, tint('#e9edf0'));
+  }
+
+  // At night its beam sweeps slowly over the sea and the city.
+  function beam() {
+    if (!night) return;
+    const [x, y] = at(0, 0), a = Math.PI * 1.1 + ticks * .025, cy = y + HH + 1 - LAMP;
+    const dx = Math.cos(a), dy = Math.sin(a) / 2, flat = Math.abs(dx) > Math.abs(dy), pace = Math.max(Math.abs(dx), Math.abs(dy));
+    ctx.fillStyle = '#ffeeb0';
+
+    // One slice per pixel along the longer direction, so slices never overlap.
+    for (let n = 3; n < 120 * pace; n++) {
+      const d = n / pace, wide = 1 + Math.round(d * .13), px = Math.round(x + dx * d), py = Math.round(cy + dy * d), half = wide >> 1;
+      ctx.globalAlpha = .3 * (1 - d / 120);
+      flat ? ctx.fillRect(px, py - half, 1, wide) : ctx.fillRect(px - half, py, wide, 1);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function steamStack(x, y) {
+    for (let k = 0; k < 5; k++) drum(x, y - k * 3, 2, 3, k % 2 ? '#f4f1e8' : '#e8772e', false);
+    for (let k = 0; k < 4; k++) {
+      const t = (ticks * .02 + k / 4) % 1;
+      ctx.globalAlpha = .45 * (1 - t);
+      ellipse(x + t * 7, y - 17 - t * 18, 1 + Math.round(t * 4), 1 + Math.round(t * 2), tint('#ffffff'));
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  /* ---------- Frame ---------- */
+
+  const heightOf = t => t.h || (t.floors ? t.floors * FLOOR + 3 : 0);
+
+  // Outline for keyboard building. It is drawn last so nothing hides it.
+  function drawCursor([i, j]) {
+    const [x, y] = at(i, j), top = y - heightOf(grid[i][j]);
+    for (const [drop, color] of [[1, '#1a1a17'], [0, '#ffffff']]) for (let r = 0; r < HH; r++) {
+      const half = (r + 1) * 2;
+      for (const row of [top + r, top + 2 * HH - 1 - r]) {
+        rect(x - half, row + drop, 3, 1, color);
+        rect(x + half - 3, row + drop, 3, 1, color);
+      }
+    }
+  }
+
+  function drawTile(i, j) {
+    const t = grid[i][j], [x, y] = at(i, j), hot = building && hover && hover[0] === i && hover[1] === j;
+    if (t.type === 'road') {
+      focus(TLC);
+      cars.filter(c => (c.along ? i : j) === (c.p | 0) && (c.along ? j : i) === c.lane).forEach(car);
+      return;
+    }
+    focus(t.l);
+    if (t.type === 'park') { tree(x - 6, y + 9); tree(x + 5, y + 7); tree(x, y + 13); }
+    if (t.type === 'steam') steamStack(x, y + 8);
+    if (t.type === 'torre') torre(x, y + HH + 1);
+    if (t.type === 'tower') box(x, y, t.h, t.l.wall, t.l.wall, t.tone);
+    if (MAX[t.type]) {
+      const walls = WALLS[t.type];
+      box(x, y, heightOf(t), walls[t.tone % walls.length], hot ? '#fffbe0' : ROOF[t.type], t.tone, t.type === 'home' ? 3 : 2);
+    }
+  }
+
+  function draw() {
+    strongest = Math.max(...LANDMARKS.map(l => l.glow));
+    dimmed = 1;
+    rect(0, 0, W, H, tint('#3d8fb5'));
+    ctx.fillStyle = tint('#4b99bd');
+    for (let y = 4; y < H; y += 14)
+      for (let x = (y * 37) % 46; x < W; x += 46) ctx.fillRect(x, y, 7, 1);
+
+    focus(null);
+    drawUnderground();
+
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+      const t = grid[i][j], [x, y] = at(i, j), road = t.type === 'road';
+      if (t.type === 'site') continue;
+      const hot = building && hover && hover[0] === i && hover[1] === j;
+      focus(t.l);
+      diamond(x, y, tint(road ? '#74767a' : t.type === 'steam' ? '#bdb9ae' : hot ? '#e9f0a0' : t.type === 'park' ? '#69b85a' : '#9cc46c'));
+      if (road) rect(x - 1, y + HH - 1, 2, 1, tint('#d9d4c2'));
+    }
+    for (const s of SITES) { focus(s.l); ground(s.l.block, s.ground); }
+    for (const l of LANDMARKS) l.block ? rim(l.block[0], l.block[1], l.block[0] + 4, l.block[1] + 4, l.glow) : rim(l.i, l.j, l.i + 1, l.j + 1, l.glow);
+
+    for (let s = 0; s <= 2 * N - 2; s++) {
+      for (const site of SITES) if (s === site.l.block[0] + site.l.block[1] + 3) { focus(site.l); site.draw(); }
+      for (let i = Math.max(0, s - N + 1); i <= Math.min(s, N - 1); i++) drawTile(i, s - i);
+    }
+    beam();
+    if (building && keys && hover) drawCursor(hover);
+    placeFlag();
+  }
+
+  // The name tag shows for the chosen landmark, or the one under the pointer.
+  function placeFlag() {
+    const under = hover && grid[hover[0]][hover[1]].l, l = under || picked;
+    flag.classList.toggle('on', !!l);
+    if (!l) return;
+    if (flag.textContent !== l.name) flag.textContent = l.name;
+    const [x, y] = at(l.label[0], l.label[1]), w = flag.offsetWidth, fx = x * S - w / 2;
+
+    // Eparque's tag stays left of the lighthouse.
+    const most = l === EPARQUE ? (ox - 10) * S - w : pageWidth(), held = clamp(Math.min(fx, most), 4, pageWidth() - w - 4);
+    flag.style.setProperty('--tip', Math.round(w / 2 + fx - held) + 'px');
+    flag.style.transform = `translate(${Math.round(held)}px, ${Math.round(Math.max(4, (y - l.label[2]) * S - flag.offsetHeight - 8))}px)`;
+  }
+
+  const pageWidth = () => document.documentElement.clientWidth;
+
+  function resize() {
+    flag.style.transform = '';
+    const phone = small.matches, dpr = devicePixelRatio || 1, wide = 2 * N * HW, tall = 2 * N * HH + DEPTH;
+    const left = phone ? 0 : 430, above = 46, below = phone && !docked.matches ? 46 : 0;
+    const room = pageWidth() - left - (building && docked.matches ? tools.offsetWidth + 12 : 0);
+    const fit = phone ? Math.min((room - 14) / wide, (innerHeight - 30 - below) / (tall + above), 1.6)
+      : clamp(Math.min((room - 24) / wide, (innerHeight - 70) / (tall + above)), .8, 3);
+
+    function place(size) {
+
+      // Whole device pixels stay crisp. Other sizes draw larger and let the browser smooth them.
+      const crisp = Math.floor(size * dpr) / dpr, sharp = crisp / size > .88, detail = sharp ? 1 : 3;
+      S = sharp ? crisp : size;
+      canvas.classList.toggle('smooth', !sharp);
+      canvas.style.width = '';
+      canvas.style.height = phone ? Math.round((tall + above + 12) * S) + below + 'px' : '';
+      W = Math.ceil(canvas.clientWidth / S);
+      H = Math.ceil(canvas.clientHeight / S);
+      canvas.style.width = W * S + 'px';
+      canvas.style.height = H * S + 'px';
+      canvas.width = W * detail;
+      canvas.height = H * detail;
+      ctx.setTransform(detail, 0, 0, detail, 0, 0);
+      ox = Math.round((left + room / 2) / S);
+      oy = phone ? above : Math.round(Math.max(above, (H - tall) / 2 - 14));
+    }
+
+    // On wide screens the island moves up, then shrinks, until the open panel clears the lots.
+    place(fit);
+    if (building && !phone) for (let size = fit; panelCovers(); size *= .94) {
+      oy = above;
+      if (!panelCovers() || size < .8) break;
+      place(size * .94);
+    }
+    draw();
+  }
+
+  // Tests the point of the panel nearest the middle of the island.
+  function panelCovers() {
+    const p = tools.getBoundingClientRect(), x = ox * S, y = (oy + N * HH) * S;
+    return Math.abs(clamp(x, p.left, p.right) - x) / (N * HW * S) + Math.abs(clamp(y, p.top, p.bottom) - y) / (N * HH * S) < 1;
+  }
+
+  // Landmarks get a wider target, since some are small on a phone.
+  function landmarkNear(e) {
+    const t = tileAt(e), direct = t && grid[t[0]][t[1]].l;
+    if (direct) return direct;
+    const b = canvas.getBoundingClientRect(), reach = e.pointerType === 'mouse' ? 0 : 34;
+    const far = l => { const [x, y] = at(l.label[0], l.label[1]); return Math.hypot(b.left + x * S - e.clientX, b.top + (y - l.label[2] / 2) * S - e.clientY); };
+    const near = LANDMARKS.reduce((p, q) => far(p) < far(q) ? p : q);
+    return far(near) < reach ? near : null;
+  }
+
+  // Front tiles win, so tall buildings can be clicked on their walls.
+  function tileAt(e) {
+    const r = canvas.getBoundingClientRect();
+    const px = (e.clientX - r.left) / S, py = (e.clientY - r.top) / S;
+    const [cx, cy] = at(12, 2), dx = Math.abs(px - cx);
+    if (dx < 40 && py < cy && py > cy - (dx < 20 ? 54 : 28)) return [12, 2];
+    for (let s = 2 * N - 2; s >= 0; s--) for (let i = Math.min(s, N - 1); i >= Math.max(0, s - N + 1); i--) {
+      const j = s - i, t = grid[i][j], [x, y] = at(i, j), side = Math.abs(px - x) / 2, h = heightOf(t);
+      if (side < HH && py >= y + side - h && py <= y + 2 * HH - side) return [i, j];
+    }
+    return null;
+  }
+
+  /* ---------- Actions ---------- */
+
+  // Without motion, changes land at once.
+  function settle() {
+    for (const l of LANDMARKS) l.glow = l === picked ? 1 : 0;
+    growth = picked === EPARQUE ? 1 : 0;
+  }
+
+  // Picking the same landmark twice clears the highlight.
+  function pick(l) {
+    picked = l === picked ? null : l;
+    if (still()) settle();
+    for (const m of LANDMARKS) m.button.setAttribute('aria-pressed', m === picked);
+    draw();
+  }
+
+  // The city sits above the list on phones, so scroll up just enough to show the name tag.
+  function reveal() {
+    const over = flag.getBoundingClientRect().top - 8;
+    if (small.matches && picked && over < 0) scrollBy({ top: over, behavior: glide() });
+  }
+
+  const KINDS = { home: 'Homes', shop: 'Offices', work: 'Works', park: 'Park', empty: 'Empty lot', road: 'Street', steam: 'Steam stack', torre: 'Lighthouse' };
+  const floors = n => `${n} ${n === 1 ? 'floor' : 'floors'}`;
+  const describe = t => t.l ? t.l.name + '.' : KINDS[t.type] + (t.floors ? `, ${floors(t.floors)}.` : '.');
+
+  function setLast(change) {
+    last = change;
+    undoButton.setAttribute('aria-disabled', !change);
+  }
+
+  function use([i, j]) {
+    const t = grid[i][j];
+    if (t.l || t.type === 'torre') { status.textContent = 'This one is landmarked.'; return; }
+    if (t.type === 'road') { status.textContent = 'The street stays open.'; return; }
+    if (t.type === 'steam') { status.textContent = 'The steam stack stays put.'; return; }
+    const type = tool === 'doze' ? 'empty' : tool, now = { type, tone: t.tone };
+    if (MAX[type]) now.floors = t.type === type ? Math.min(MAX[type], t.floors + 1) : 1;
+    if (now.type !== t.type || now.floors !== t.floors) setLast({ i, j, was: t });
+    grid[i][j] = now;
+    status.textContent = !now.floors ? (tool === 'park' ? 'New park.' : 'Lot cleared.')
+      : now.floors === MAX[type] ? `${floors(now.floors)}. That's the height limit.`
+      : `${floors(now.floors)}.`;
+    draw();
+  }
+
+  function undo() {
+    if (!last) { status.textContent = 'Nothing to undo.'; return; }
+    grid[last.i][last.j] = last.was;
+    status.textContent = `Undone. ${describe(last.was)}`;
+    setLast(null);
+    draw();
+  }
+
+  canvas.addEventListener('click', e => {
+    const t = tileAt(e), l = building ? null : landmarkNear(e);
+    if (l) pick(l);
+    else if (building && t) use(t);
+  });
+  canvas.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') {
+    keys = false;
+    hover = tileAt(e);
+    canvas.classList.toggle('over', !building && !!hover && !!grid[hover[0]][hover[1]].l);
+    if (!timer) draw();
+  } });
+  canvas.addEventListener('pointerleave', () => { if (!keys) { hover = null; draw(); } });
+
+  // Keyboard building starts on an open lot near the front of the island.
+  const START = [11, 11];
+  canvas.addEventListener('focus', () => {
+    if (!building || !canvas.matches(':focus-visible')) return;
+    keys = true;
+    hover = START;
+    status.textContent = `Arrows move, Enter builds, Escape closes. ${describe(grid[hover[0]][hover[1]])}`;
+    draw();
+  });
+  canvas.addEventListener('blur', () => { if (keys) { keys = false; hover = null; draw(); } });
+  canvas.addEventListener('keydown', e => {
+    if (!building) return;
+    const step = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key];
+    if (step) {
+      keys = true;
+      hover = hover ? hover.map((v, k) => clamp(v + step[k], 0, N - 1)) : START;
+      status.textContent = describe(grid[hover[0]][hover[1]]);
+      draw();
+    } else if ((e.key === 'Enter' || e.key === ' ') && hover) use(hover);
+    else return;
+    e.preventDefault();
+  });
+
+  for (const l of LANDMARKS) {
+    l.button = document.createElement('button');
+    l.button.textContent = l.name;
+    l.button.setAttribute('aria-pressed', false);
+    l.button.addEventListener('click', () => { pick(l); reveal(); });
+    l.item.replaceChildren(l.button);
+    l.item.parentElement.classList.add('ready');
+  }
+
+  const toolButtons = [...document.querySelectorAll('[data-tool]')];
+  function setTool(name) {
+    tool = name;
+    toolButtons.forEach(b => b.setAttribute('aria-pressed', b.dataset.tool === name));
+  }
+  toolButtons.forEach(b => b.addEventListener('click', () => setTool(b.dataset.tool)));
+
+  const buildButton = document.getElementById('build'), tools = document.getElementById('tools'), undoButton = document.getElementById('undo');
+  const picture = canvas.getAttribute('aria-label');
+  function setBuilding(on) {
+    building = on;
+    keys = false;
+    hover = null;
+    tools.hidden = !on;
+    canvas.tabIndex = on ? 0 : -1;
+    canvas.setAttribute('role', on ? 'application' : 'img');
+    canvas.setAttribute('aria-label', on ? 'City lots. Arrows move, Enter builds, Escape closes.' : picture);
+    canvas.classList.toggle('building', on);
+    buildButton.setAttribute('aria-expanded', on);
+    buildButton.setAttribute('aria-pressed', on);
+    status.textContent = '';
+    resize();
+    if (on && small.matches) canvas.scrollIntoView({ block: 'start', behavior: glide() });
+  }
+  function closeTools() { setBuilding(false); buildButton.focus({ preventScroll: true }); }
+  buildButton.addEventListener('click', () => setBuilding(!building));
+  undoButton.addEventListener('click', undo);
+  document.getElementById('done').addEventListener('click', closeTools);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && building) closeTools(); });
+
+  document.getElementById('night').addEventListener('click', e => {
+    night = !night;
+    e.currentTarget.setAttribute('aria-pressed', night);
+    document.body.classList.toggle('night', night);
+    draw();
+  });
+
+  /* ---------- Motion ---------- */
+
+  function step() {
+    ticks++;
+    moveTrain();
+    growth = clamp(growth + (picked === EPARQUE ? .018 : -.03));
+    for (const c of cars) c.p = (c.p + c.v * c.dir + N) % N;
+    for (const l of LANDMARKS) l.glow = clamp(l.glow + (l === picked ? .08 : -.08));
+    draw();
+  }
+
+  // The timer runs only while the city is visible and allowed to move.
+  function run() {
+    clearInterval(timer);
+    timer = !still() && onScreen && !document.hidden ? setInterval(step, TICK) : 0;
+    if (still()) settle();
+    pauseButton.hidden = motion.matches;
+    draw();
+  }
+
+  const pauseButton = document.getElementById('pause');
+  pauseButton.addEventListener('click', () => {
+    paused = !paused;
+    pauseButton.setAttribute('aria-pressed', paused);
+    run();
+  });
+  motion.addEventListener('change', run);
+  document.addEventListener('visibilitychange', run);
+  new IntersectionObserver(entries => { onScreen = entries.at(-1).isIntersecting; run(); }).observe(canvas);
+
+  setTool('shop');
+  resize();
+  run();
+  document.fonts.ready.then(draw);
+
+  // Phone browsers resize as their toolbar slides away, so only a new width or layout counts there.
+  const layout = () => [pageWidth(), small.matches, docked.matches].join();
+  let before = layout();
+  addEventListener('resize', () => { if (!small.matches || layout() !== before) { before = layout(); resize(); } });
+
+  document.getElementById('corner').hidden = false;
+</script>
 </body>
 </html>
-
