@@ -85,6 +85,12 @@
   .corner .tool { padding: 7px 11px; box-shadow: 0 0 0 1px var(--ink); }
   .bar { display: flex; align-items: center; margin: 3px; background: var(--bar); }
   .win .bar h2 { flex: 1; margin: 0; white-space: nowrap; }
+
+  /* The title bar drags the panel, except where the panel is docked. */
+  @media (min-width: 901px) and (min-height: 501px) {
+    .tools .bar { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+    .tools .bar:active { cursor: grabbing; }
+  }
   .tools .close { position: relative; display: grid; place-items: center; width: 30px; height: 26px; min-height: 0; margin: 5px; padding: 0; }
   .tools .close:active { border-color: var(--lo) var(--hi) var(--hi) var(--lo); }
   .tools .close::before { display: none; }
@@ -901,6 +907,9 @@
 
   function resize() {
     flag.style.transform = '';
+
+    // The panel returns to its corner, so the island is fitted around a known spot.
+    tools.style.translate = '';
     const phone = small.matches, dpr = devicePixelRatio || 1, wide = 2 * N * HW, tall = 2 * N * HH + DEPTH;
     const left = phone ? 0 : 430, above = 46, below = phone && !docked.matches ? 46 : 0;
     const room = pageWidth() - left - (building && docked.matches ? tools.offsetWidth + 12 : 0);
@@ -1093,6 +1102,21 @@
   undoButton.addEventListener('click', undo);
   document.getElementById('done').addEventListener('click', closeTools);
   addEventListener('keydown', e => { if (e.key === 'Escape' && building) closeTools(); });
+
+  // Dragging the title bar moves the panel, held inside the window.
+  const bar = tools.querySelector('.bar');
+  let grab = null;
+  bar.addEventListener('pointerdown', e => {
+    if (small.matches || e.button || e.target.closest('button')) return;
+    const p = tools.getBoundingClientRect();
+    grab = [e.clientX - p.left, e.clientY - p.top];
+    bar.setPointerCapture(e.pointerId);
+  });
+  bar.addEventListener('pointermove', e => {
+    if (!bar.hasPointerCapture(e.pointerId)) return;
+    const x = clamp(e.clientX - grab[0], 0, pageWidth() - tools.offsetWidth), y = clamp(e.clientY - grab[1], 0, innerHeight - tools.offsetHeight);
+    tools.style.translate = `${x - tools.offsetLeft}px ${y - tools.offsetTop}px`;
+  });
 
   document.getElementById('night').addEventListener('click', e => {
     night = !night;
